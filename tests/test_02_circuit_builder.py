@@ -69,8 +69,8 @@ def test_tc15_circuit_is_limited_to_forty_gates(page):
     page.choose_gate("X")
     add_button = page.element("add-gate")
     for _ in range(40):
-        add_button.click()
+        page.click(add_button)
     assert len(page.gate_items()) == 40
-    add_button.click()
+    page.click(add_button)
     assert len(page.gate_items()) == 40
     assert page.status() == "The circuit limit is 40 gates."
